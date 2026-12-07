@@ -119,7 +119,7 @@ button {
 }
 
 .container {
-  width: min(100% - 2.5rem, var(--container-max));
+  width: min(100% - 4.5rem, var(--container-max));
   margin-inline: auto;
   position: relative;
   z-index: 2;
@@ -172,9 +172,9 @@ button {
 }
 
 .btn svg {
-  width: 15px;
-  height: 15px;
-  stroke-width: 1.75;
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.6;
 }
 
 .btn-sm {
@@ -420,10 +420,10 @@ button {
 
 .hero {
   position: relative;
-  min-height: calc(100svh - (var(--frame-width) * 2));
+  min-height: clamp(500px, 76svh, 720px);
   display: flex;
   align-items: flex-end;
-  padding-top: calc(var(--header-height) + 2.5rem);
+  padding-top: calc(var(--header-height) + 3rem);
   padding-bottom: 2.25rem;
   overflow: hidden;
   border-bottom: var(--border-thick) solid var(--border-color);
@@ -465,7 +465,7 @@ button {
 
 .viewfinder-marks {
   position: absolute;
-  inset: calc(var(--header-height) + 1rem) 1.75rem 1.75rem;
+  inset: calc(var(--header-height) + 0.65rem) 1rem 1rem;
   z-index: 1;
   pointer-events: none;
 }
@@ -484,10 +484,10 @@ button {
 .vf-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
 .hero-inner {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.45rem;
+  gap: 1.15rem;
+  padding-inline: 0.75rem;
 }
 
 .hero-top-meta {
@@ -555,7 +555,7 @@ button {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2.65rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.4rem, 5.4vw, 4.65rem);
   line-height: 1.02;
   letter-spacing: -0.025em;
   max-width: 16ch;
@@ -604,6 +604,260 @@ button {
   align-items: center;
   gap: 0.5rem;
   color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Cinema Viewfinder HUD Hero (Home Page)
+   ========================================================================== */
+
+.site-header-hud .brand-wordmark {
+  letter-spacing: 0.02em;
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+.site-header-hud .main-nav {
+  gap: 2rem;
+  margin-left: auto;
+}
+
+@media (min-width: 1121px) {
+  .site-header-hud .header-actions {
+    display: none;
+  }
+}
+
+.hero-hud {
+  min-height: calc(100svh - (var(--frame-width) * 2));
+  align-items: center;
+  padding-top: var(--header-height);
+  padding-bottom: 2.5rem;
+}
+
+.hero-hud-image {
+  object-position: 62% 18%;
+  filter: contrast(1.08) brightness(0.84) saturate(0.88);
+}
+
+.hero-hud-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 42%, rgba(28, 84, 118, 0.36) 0%, transparent 56%),
+    radial-gradient(circle at 20% 72%, rgba(220, 30, 30, 0.14) 0%, transparent 50%);
+  mix-blend-mode: screen;
+}
+
+.hero-hud-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 10, 14, 0.82) 0%, rgba(6, 10, 14, 0.42) 52%, rgba(6, 10, 14, 0.56) 100%),
+    linear-gradient(180deg, rgba(6, 10, 14, 0.52) 0%, rgba(6, 10, 14, 0.1) 35%, rgba(6, 10, 14, 0.72) 100%);
+}
+
+.hud-overlay {
+  position: absolute;
+  inset: calc(var(--header-height) - 18px) 1.5rem 1.35rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hud-overlay .vf {
+  border-color: rgba(245, 245, 245, 0.42);
+  width: 18px;
+  height: 18px;
+}
+
+.hud-axis {
+  position: absolute;
+  background: rgba(245, 245, 245, 0.11);
+}
+
+.hud-axis-h {
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1px;
+}
+
+.hud-axis-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.hud-cross {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(245, 245, 245, 0.42);
+  line-height: 1;
+}
+
+.hud-cross-top { top: -4px; left: 50%; transform: translateX(-50%); }
+.hud-cross-bottom { bottom: -4px; left: 50%; transform: translateX(-50%); }
+.hud-cross-right { right: 0.65rem; top: 52%; transform: translateY(-50%); }
+
+.hud-readout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: rgba(245, 245, 245, 0.62);
+}
+
+.hud-readout em {
+  font-style: normal;
+  color: var(--text-primary);
+}
+
+.hud-mode {
+  top: 1.8rem;
+  left: 1.75rem;
+}
+
+.hud-coords {
+  right: 2.2rem;
+  top: 57%;
+  text-align: right;
+}
+
+.hud-bottom-left {
+  left: 1.25rem;
+  bottom: 1.1rem;
+}
+
+.hud-bottom-right {
+  right: 1.25rem;
+  bottom: 1.1rem;
+  text-align: right;
+}
+
+.hud-target {
+  position: absolute;
+  left: 58%;
+  top: 17%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.6rem;
+  line-height: 1.35;
+  color: rgba(245, 245, 245, 0.7);
+  transition: transform 0.35s ease-out;
+}
+
+.hud-target-ring {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(245, 245, 245, 0.35);
+  position: relative;
+}
+
+.hud-target-ring::before,
+.hud-target-ring::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+
+.hud-target-ring::before { left: 50%; top: 4px; bottom: 4px; width: 1px; }
+.hud-target-ring::after { top: 50%; left: 4px; right: 4px; height: 1px; }
+
+.hud-lum-box {
+  position: absolute;
+  left: 34%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.58rem;
+  text-align: center;
+  color: rgba(245, 245, 245, 0.62);
+}
+
+.hud-lum-frame {
+  width: 74px;
+  height: 74px;
+  border: 1px solid rgba(245, 245, 245, 0.28);
+  background: radial-gradient(circle, rgba(245, 245, 245, 0.14) 0%, transparent 72%);
+}
+
+.hero-hud-inner {
+  position: relative;
+  z-index: 3;
+  padding-inline: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hud-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.65rem, 6vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hud-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1rem, 1.75vw, 1.38rem);
+  line-height: 1.45;
+  color: rgba(245, 245, 245, 0.88);
+  max-width: 44ch;
+}
+
+.hud-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: 0.45rem;
+}
+
+.hud-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hud-action-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent-hover);
+}
+
+@media (max-width: 820px) {
+  .hud-axis-v,
+  .hud-cross,
+  .hud-coords,
+  .hud-lum-box,
+  .hud-target {
+    display: none;
+  }
+
+  .hud-mode {
+    left: 1rem;
+    top: 1.2rem;
+  }
+
+  .hud-overlay {
+    inset: var(--header-height) 0.75rem 0.75rem;
+  }
 }
 
 /* ==========================================================================
@@ -1022,8 +1276,8 @@ button {
 }
 
 .drone-hud-bar svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .drone-title {
@@ -1133,8 +1387,8 @@ button {
 }
 
 .drone-play-circle {
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(245, 245, 245, 0.5);
   background: rgba(8, 8, 8, 0.65);
@@ -1142,6 +1396,12 @@ button {
   place-items: center;
   color: var(--text-primary);
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.drone-play-circle svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.75;
 }
 
 .drone-video-card:hover .drone-play-circle {
@@ -1216,8 +1476,8 @@ button {
 }
 
 .service-icon {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border-color);
@@ -1225,8 +1485,8 @@ button {
 }
 
 .service-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   stroke-width: 1.6;
 }
 
@@ -1375,8 +1635,8 @@ button {
 }
 
 .gear-icon {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   border: 1px solid var(--border-color);
@@ -1385,8 +1645,8 @@ button {
 }
 
 .gear-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   stroke-width: 1.6;
 }
 
@@ -1493,8 +1753,8 @@ button {
 }
 
 .contact-label svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
 }
 
 .contact-value-row {
@@ -1968,6 +2228,14 @@ button {
 @media (max-width: 680px) {
   :root {
     --frame-width: 2.5px;
+  }
+
+  .container {
+    width: min(100% - 2.5rem, var(--container-max));
+  }
+
+  .hero-inner {
+    padding-inline: 0;
   }
 
   .viewfinder-marks {

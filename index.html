@@ -22,11 +22,11 @@
   <div class="film-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#home">SKIP TO MAIN CONTENT</a>
 
-  <!-- Sticky Navigation Bar -->
-  <header class="site-header" id="site-header">
+  <!-- Sticky Navigation Bar (Minimal HUD Header) -->
+  <header class="site-header site-header-hud" id="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Sowmith Kota Home">
-        <span class="brand-wordmark">SOWMITH KOTA</span>
+        <span class="brand-wordmark">Sowmith Kota</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
@@ -37,11 +37,6 @@
       </nav>
 
       <div class="header-actions">
-        <a href="contact.html" class="btn btn-accent btn-sm">
-          <span>Book a Shoot</span>
-          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-        </a>
-
         <button
           type="button"
           class="menu-toggle"
@@ -73,80 +68,89 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero" id="home">
+    <!-- Cinema Viewfinder HUD Hero Section -->
+    <section class="hero hero-hud" id="home">
       <div class="hero-media">
         <img
           src="assets/Hero.jpeg"
           alt="Sowmith Kota operating a cinema camera on a handheld gimbal rig under stage lights"
-          class="hero-image"
+          class="hero-image hero-hud-image"
         />
-        <div class="hero-ambient-glow" aria-hidden="true"></div>
-        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-hud-grade" aria-hidden="true"></div>
+        <div class="hero-hud-scrim" aria-hidden="true"></div>
       </div>
 
-      <div class="viewfinder-marks" aria-hidden="true">
+      <!-- Optical Tracking & Viewfinder HUD Overlay -->
+      <div class="hud-overlay" aria-hidden="true">
         <span class="vf vf-tl"></span>
         <span class="vf vf-tr"></span>
         <span class="vf vf-bl"></span>
         <span class="vf vf-br"></span>
+
+        <span class="hud-axis hud-axis-h"></span>
+        <span class="hud-axis hud-axis-v"></span>
+
+        <span class="hud-cross hud-cross-top">+</span>
+        <span class="hud-cross hud-cross-bottom">+</span>
+        <span class="hud-cross hud-cross-right">+</span>
+
+        <!-- Top-Left Camera Mode Telemetry -->
+        <div class="hud-readout hud-mode mono">
+          <span>MODE: PERSON</span>
+          <span>TRACK: SINGLE</span>
+        </div>
+
+        <!-- Subject Target & Luminance Markers -->
+        <div class="hud-target hud-target-gimbal mono" id="hud-target">
+          <span class="hud-target-ring"></span>
+          <span class="hud-target-text">TGT_01<br />CONF: 0.94</span>
+        </div>
+
+        <div class="hud-lum-box mono">
+          <span class="hud-lum-frame"></span>
+          <span class="hud-lum-label">SRC_LUM<br />INT: 0.87</span>
+        </div>
+
+        <div class="hud-readout hud-coords mono">
+          <span>X: 1284.21</span>
+          <span>Y: 782.44</span>
+          <span>Z: 2.14</span>
+        </div>
+
+        <!-- Bottom-Left Frame / Timecode Telemetry -->
+        <div class="hud-readout hud-bottom-left mono">
+          <span>FRAME: <em id="hud-frame">047892</em></span>
+          <span>TIME: <em id="hud-time">00:02:13:17</em></span>
+          <span>FPS: 24.00</span>
+        </div>
+
+        <!-- Bottom-Right Range / Lock Telemetry -->
+        <div class="hud-readout hud-bottom-right mono">
+          <span>ELV: -0.7</span>
+          <span>RNG: 3.2m</span>
+          <span>TRK: LOCK</span>
+        </div>
       </div>
 
-      <div class="container hero-inner">
-        <div class="hero-top-meta mono gs-hero">
-          <span class="status-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            FREELANCE SINCE 2023 &middot; INDIA
-          </span>
-          <span class="meta-divider">/</span>
-          <span>SURAT, GUJARAT</span>
-        </div>
-
-        <div class="roles-showcase gs-hero" aria-label="Professional Roles">
-          <span class="roles-prefix mono">ROLES //</span>
-          <ul class="roles-track" id="roles-track">
-            <li class="role-pill is-active">Cinematographer</li>
-            <li class="role-pill">Video Editor</li>
-            <li class="role-pill">Photographer</li>
-            <li class="role-pill">Drone Pilot</li>
-            <li class="role-pill">FPV Drone Pilot</li>
-          </ul>
-        </div>
-
-        <h1 class="hero-title gs-hero">
-          From Ground to Sky.<br />
-          Every Frame <span class="accent-italic">Tells a Story.</span>
+      <div class="container hero-hud-inner">
+        <h1 class="hud-title gs-hero">
+          Cinematographer<br />
+          FPV Drone Pilot
         </h1>
 
-        <p class="hero-tagline gs-hero">
-          <strong>I Don&rsquo;t Just Capture Moments. I Create Stories.</strong>
-          From the ground to the skies, turning moments into cinematic experiences across
-          weddings, concerts, commercial shoots, events, and immersive FPV flythroughs.
+        <p class="hud-subtitle gs-hero">
+          Video Editor &amp; Photographer Creating Stories<br />
+          from Ground to Sky for Brands, Concerts &amp; Weddings
         </p>
 
-        <div class="hero-cta-row gs-hero">
-          <a href="work.html" class="btn btn-accent">
-            <i data-lucide="clapperboard" aria-hidden="true"></i>
-            <span>Explore Work</span>
-          </a>
-          <button type="button" class="btn btn-glass" id="open-showreel-btn">
-            <i data-lucide="play" aria-hidden="true"></i>
-            <span>Watch Showreel</span>
-          </button>
-          <a href="services.html#drone-fpv" class="btn btn-outline">
-            <i data-lucide="compass" aria-hidden="true"></i>
-            <span>Drone &amp; FPV</span>
-          </a>
-        </div>
-
-        <div class="hero-bottom-bar mono gs-hero">
-          <span>3+ YEARS FREELANCE EXPERIENCE</span>
-          <span>LPU PRODUCTION INTERNSHIP</span>
-          <span>DJI AVATA 2 &middot; 4K LOG &middot; RESOLVE</span>
-          <span class="live-clock-box">
+        <div class="hud-links-row gs-hero mono">
+          <button type="button" class="hud-action-link" id="open-showreel-btn">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="live-clock">13:30:00 LOCAL</span>
-          </span>
+            <span>WATCH SHOWREEL</span>
+          </button>
+          <a href="work.html" class="hud-action-link">
+            <span>EXPLORE WORK &rarr;</span>
+          </a>
         </div>
       </div>
     </section>

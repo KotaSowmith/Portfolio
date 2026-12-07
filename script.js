@@ -324,31 +324,49 @@
   }
 
   /* ------------------------------------------------------------------------
-     Live IST Clock & Rotating 5-Role Spotlight
+     Live HUD Frame Counter, 24fps Timecode & Mouse Target Parallax
      ------------------------------------------------------------------------ */
-  const liveClock = document.getElementById("live-clock");
-  const rolePills = document.querySelectorAll("#roles-track .role-pill");
+  const hudFrameEl = document.getElementById("hud-frame");
+  const hudTimeEl = document.getElementById("hud-time");
+  const hudTargetEl = document.getElementById("hud-target");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pad2(num) {
     return String(Math.floor(num)).padStart(2, "0");
   }
 
-  if (liveClock) {
-    const updateClock = () => {
-      const now = new Date();
-      liveClock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())} LOCAL`;
-    };
-    updateClock();
-    setInterval(updateClock, 1000);
+  if ((hudFrameEl || hudTimeEl) && !prefersReducedMotion) {
+    let frameCount = 47892;
+    let totalSeconds = 133;
+    let subFrame = 17;
+
+    setInterval(() => {
+      frameCount += 3;
+      subFrame += 3;
+      if (subFrame >= 24) {
+        subFrame -= 24;
+        totalSeconds += 1;
+      }
+
+      if (hudFrameEl) {
+        hudFrameEl.textContent = String(frameCount).padStart(6, "0");
+      }
+      if (hudTimeEl) {
+        const hrs = Math.floor(totalSeconds / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+        hudTimeEl.textContent = `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}:${pad2(subFrame)}`;
+      }
+    }, 125);
   }
 
-  if (rolePills.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let activeRoleIdx = 0;
-    setInterval(() => {
-      rolePills[activeRoleIdx].classList.remove("is-active");
-      activeRoleIdx = (activeRoleIdx + 1) % rolePills.length;
-      rolePills[activeRoleIdx].classList.add("is-active");
-    }, 2400);
+  if (hudTargetEl && !prefersReducedMotion) {
+    document.getElementById("home")?.addEventListener("mousemove", (event) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      hudTargetEl.style.transform = `translate(${nx * 14}px, ${ny * 10}px)`;
+    });
   }
 
   /* ------------------------------------------------------------------------
