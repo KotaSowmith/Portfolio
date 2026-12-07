@@ -308,6 +308,59 @@
   window.addEventListener("scroll", handleScrollUI, { passive: true });
   handleScrollUI();
 
+  /* ------------------------------------------------------------------------
+     NLE Recording Playhead Scrub & Hero Bottom Live Clock
+     ------------------------------------------------------------------------ */
+  const nleBands = document.querySelectorAll(".nle-timeline-band");
+  const seqLiveClock = document.getElementById("seq-live-clock");
+
+  if (seqLiveClock) {
+    const updateSeqClock = () => {
+      const now = new Date();
+      let hrs = now.getHours();
+      const suffix = hrs >= 12 ? "PM" : "AM";
+      hrs = hrs % 12 || 12;
+      const mins = String(now.getMinutes()).padStart(2, "0");
+      const secs = String(now.getSeconds()).padStart(2, "0");
+      seqLiveClock.textContent = `${String(hrs).padStart(2, "0")}:${mins}:${secs} ${suffix}`;
+    };
+    updateSeqClock();
+    setInterval(updateSeqClock, 1000);
+  }
+
+  if (nleBands.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let cursorRatioY = 0.08;
+
+    const updateNlePlayhead = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const combinedRatio = Math.min(0.97, Math.max(0.03, scrollRatio * 0.65 + cursorRatioY * 0.35));
+      const pct = (combinedRatio * 100).toFixed(2);
+      const activeIdx = combinedRatio < 0.25 ? 0 : combinedRatio > 0.75 ? 2 : 1;
+
+      nleBands.forEach((band) => {
+        const playhead = band.querySelector(".nle-playhead");
+        const clips = band.querySelectorAll(".nle-clip");
+        if (playhead) playhead.style.left = `${pct}%`;
+        if (clips.length === 3) {
+          clips.forEach((clip, idx) => clip.classList.toggle("is-active", idx === activeIdx));
+        }
+      });
+    };
+
+    window.addEventListener("scroll", updateNlePlayhead, { passive: true });
+    window.addEventListener(
+      "mousemove",
+      (event) => {
+        cursorRatioY = Math.min(1, Math.max(0, event.clientY / Math.max(1, window.innerHeight)));
+        updateNlePlayhead();
+      },
+      { passive: true }
+    );
+
+    updateNlePlayhead();
+  }
+
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener("click", () => {
       const expanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -322,6 +375,49 @@
       });
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Architectural Home Menu Panel (Sequence Style)
+     ------------------------------------------------------------------------ */
+  const seqShell = document.getElementById("seq-menu-shell");
+  const seqToggle = document.getElementById("seq-menu-toggle");
+  const seqLabel = document.getElementById("seq-menu-label");
+  const seqPanel = document.getElementById("seq-menu-panel");
+  const seqShowreelBtn = document.getElementById("seq-open-showreel");
+
+  function setSeqMenu(open) {
+    if (!seqShell || !seqToggle || !seqPanel) return;
+    seqShell.classList.toggle("is-open", open);
+    seqToggle.setAttribute("aria-expanded", String(open));
+    seqPanel.hidden = !open;
+    if (seqLabel) seqLabel.textContent = open ? "Close" : "Menu";
+  }
+
+  if (seqToggle && seqPanel) {
+    seqToggle.addEventListener("click", () => {
+      const isOpen = seqToggle.getAttribute("aria-expanded") === "true";
+      setSeqMenu(!isOpen);
+    });
+
+    seqPanel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setSeqMenu(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (seqShell && !seqShell.contains(event.target)) {
+        setSeqMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setSeqMenu(false);
+    });
+  }
+
+  seqShowreelBtn?.addEventListener("click", () => {
+    setSeqMenu(false);
+    document.getElementById("open-showreel-btn")?.click();
+  });
 
   /* ------------------------------------------------------------------------
      Live HUD Frame Counter, 24fps Timecode & Mouse Target Parallax
@@ -399,23 +495,30 @@
       card.className = "work-card";
       card.dataset.aspect = item.aspect;
 
-      const cue = item.durationSeconds > 0 ? "VIEW REEL" : "VIEW STILL";
+      const playBadge =
+        item.durationSeconds > 0
+          ? `<span class="work-play-circle" aria-hidden="true"><i data-lucide="play"></i></span>`
+          : "";
 
       card.innerHTML = `
         <button type="button" class="work-card-trigger" data-project-id="${item.id}">
           <div class="work-media">
             <img src="${item.image}" alt="${item.alt}" loading="lazy" />
-            <span class="work-open-cue mono">${cue} &rarr;</span>
-          </div>
-          <div class="work-body">
-            <h3 class="work-title">${item.title}</h3>
-            <p class="work-subtitle">${item.subtitle}</p>
+            <div class="work-card-overlay">
+              <div class="work-body">
+                <h3 class="work-title">${item.title}</h3>
+                <p class="work-subtitle">${item.subtitle}</p>
+              </div>
+              ${playBadge}
+            </div>
           </div>
         </button>
       `;
 
       portfolioGrid.appendChild(card);
     });
+
+    refreshIcons();
   }
 
   if (portfolioGrid) {
@@ -718,11 +821,13 @@
       if (!value) return;
       try {
         await navigator.clipboard.writeText(value);
-        btn.textContent = "COPIED";
+        if (btn.classList.contains("copy-btn")) {
+          btn.textContent = "COPIED";
+          setTimeout(() => {
+            btn.textContent = "COPY";
+          }, 2000);
+        }
         showToast(`Copied ${value}`);
-        setTimeout(() => {
-          btn.textContent = "COPY";
-        }, 2000);
       } catch {
         showToast(value);
       }

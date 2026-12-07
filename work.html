@@ -12,13 +12,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
+  <div class="grid-guides" aria-hidden="true">
+    <div class="grid-guides-inner">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
   <a class="skip-link" href="#main-content">SKIP TO MAIN CONTENT</a>
 
   <header class="site-header" id="site-header">
@@ -28,6 +33,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
         <a href="work.html" class="nav-link is-active">Work</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="services.html" class="nav-link">Services</a>
@@ -57,10 +63,11 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <div class="container mobile-drawer-inner">
         <nav class="mobile-nav-list" aria-label="Mobile Navigation">
-          <a href="work.html" class="mobile-link"><span class="mono">01</span> Work</a>
-          <a href="about.html" class="mobile-link"><span class="mono">02</span> About</a>
-          <a href="services.html" class="mobile-link"><span class="mono">03</span> Services</a>
-          <a href="contact.html" class="mobile-link"><span class="mono">04</span> Contact</a>
+          <a href="index.html" class="mobile-link"><span class="mono">01</span> Home</a>
+          <a href="work.html" class="mobile-link"><span class="mono">02</span> Work</a>
+          <a href="about.html" class="mobile-link"><span class="mono">03</span> About</a>
+          <a href="services.html" class="mobile-link"><span class="mono">04</span> Services</a>
+          <a href="contact.html" class="mobile-link"><span class="mono">05</span> Contact</a>
         </nav>
         <div class="mobile-drawer-meta mono">
           <span>+91 7802914165</span>
@@ -85,6 +92,20 @@
         </p>
       </div>
     </section>
+
+    <!-- NLE Recording Timeline Ruler Divider -->
+    <div class="nle-timeline-band" aria-hidden="true">
+      <div class="container">
+        <div class="nle-ruler">
+          <span class="nle-playhead"></span>
+        </div>
+        <div class="nle-track-row mono">
+          <span class="nle-clip">A_CAM_012.MXF</span>
+          <span class="nle-clip is-active">SELECTED WORK</span>
+          <span class="nle-clip">MASTER_EDIT.PRPROJ</span>
+        </div>
+      </div>
+    </div>
 
     <!-- 3-Column Editorial Masonry Gallery -->
     <section class="section portfolio-section" id="portfolio">
@@ -117,6 +138,20 @@
         <div class="portfolio-grid" id="portfolio-grid"></div>
       </div>
     </section>
+
+    <!-- NLE Recording Timeline Ruler Divider -->
+    <div class="nle-timeline-band" aria-hidden="true">
+      <div class="container">
+        <div class="nle-ruler">
+          <span class="nle-playhead"></span>
+        </div>
+        <div class="nle-track-row mono">
+          <span class="nle-clip is-active">GROUND_STILLS.RAW</span>
+          <span class="nle-clip">AERIAL_FPV_REELS.MP4</span>
+          <span class="nle-clip">COLOR_GRADE.DRP</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Dedicated Drone & FPV Video Gallery -->
     <section class="section drone-section" id="drone-gallery">
