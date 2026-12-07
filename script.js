@@ -297,8 +297,11 @@
     });
 
     navLinks.forEach((link) => {
-      const target = link.getAttribute("href")?.replace("#", "");
-      link.classList.toggle("is-active", target === currentId);
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        const target = href.replace("#", "");
+        link.classList.toggle("is-active", target === currentId);
+      }
     });
   }
 
@@ -356,8 +359,16 @@
   let activeFilter = "all";
 
   function getFilteredPortfolio(filter) {
-    if (filter === "all") return PORTFOLIO_ITEMS;
-    return PORTFOLIO_ITEMS.filter((item) => item.category === filter);
+    const list =
+      filter === "all"
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter((item) => item.category === filter);
+    const limitAttr = portfolioGrid?.dataset.limit;
+    if (limitAttr) {
+      const limit = Number(limitAttr);
+      return Number.isFinite(limit) && limit > 0 ? list.slice(0, limit) : list;
+    }
+    return list;
   }
 
   function renderPortfolio(filter) {

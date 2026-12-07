@@ -607,6 +607,53 @@ button {
 }
 
 /* ==========================================================================
+   Subpage Header Banner
+   ========================================================================== */
+
+.page-hero {
+  padding: clamp(7.5rem, 11vw, 9.5rem) 0 clamp(3rem, 5vw, 4rem);
+  border-bottom: var(--border-thick) solid var(--border-color);
+  background: linear-gradient(180deg, rgba(220, 30, 30, 0.08) 0%, transparent 100%);
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.page-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+}
+
+.page-lead {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  font-weight: 300;
+}
+
+.work-cta-row {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
    Shared Section Layout
    ========================================================================== */
 
@@ -1417,6 +1464,20 @@ button {
   border-top: 1px solid var(--border-color);
 }
 
+.contact-cards-grid {
+  border-top: none;
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-card-box {
+  padding: 1.75rem;
+  background: var(--bg-card);
+  border: var(--border-thick) solid var(--border-color);
+}
+
 .contact-detail-row {
   display: flex;
   flex-direction: column;
@@ -1916,6 +1977,7 @@ button {
   .about-stats-grid,
   .services-grid,
   .drone-services-grid,
+  .contact-cards-grid,
   .form-row-2 {
     grid-template-columns: 1fr;
   }
