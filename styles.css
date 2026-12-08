@@ -2727,7 +2727,7 @@ body.seq-menu-open .site-header-seq::before {
 }
 
 /* ==========================================================================
-   Custom Cinema Viewfinder Cursor (Fine Pointer Desktop Only)
+   Custom Cinema Viewfinder & Telemetry HUD Cursor (Fine Pointer Only)
    ========================================================================== */
 
 @media (hover: hover) and (pointer: fine) {
@@ -2735,7 +2735,10 @@ body.seq-menu-open .site-header-seq::before {
   body.has-custom-cursor a,
   body.has-custom-cursor button,
   body.has-custom-cursor [role="button"],
-  body.has-custom-cursor [role="tab"] {
+  body.has-custom-cursor [role="tab"],
+  body.has-custom-cursor .work-card,
+  body.has-custom-cursor .drone-video-card,
+  body.has-custom-cursor .nle-timeline-band {
     cursor: none;
   }
 
@@ -2751,44 +2754,104 @@ body.seq-menu-open .site-header-seq::before {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 250;
+  z-index: 9999;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 180ms ease-out;
   will-change: transform;
 }
 
+/* Precision Optical Crosshair (+) with Cinema-Red Core */
 .cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  margin-top: -3px;
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(220, 30, 30, 0.75);
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  margin-top: -5.5px;
+  transition: opacity 150ms ease-out, transform 90ms ease-out;
 }
 
+.cursor-dot::before,
+.cursor-dot::after {
+  content: "";
+  position: absolute;
+  background: rgba(245, 245, 245, 0.9);
+  transition: background-color 140ms ease-out, opacity 140ms ease-out;
+}
+
+.cursor-dot::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+
+.cursor-dot::after {
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1px;
+}
+
+.cursor-dot-core {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(220, 30, 30, 0.9);
+}
+
+/* 4-Corner Open Viewfinder Frame */
 .cursor-reticle {
-  width: 30px;
-  height: 30px;
-  margin-left: -15px;
-  margin-top: -15px;
-  border: 1px solid rgba(220, 30, 30, 0.85);
-  background: rgba(220, 30, 30, 0.04);
+  --cw: 24px;
+  --ch: 24px;
+  --clen: 5px;
+  --ccolor: rgba(245, 245, 245, 0.82);
+  width: var(--cw);
+  height: var(--ch);
+  margin-left: calc(var(--cw) / -2);
+  margin-top: calc(var(--ch) / -2);
   display: grid;
   place-items: center;
-  transition: width 200ms var(--ease-cinema), height 200ms var(--ease-cinema),
-    margin 200ms var(--ease-cinema), background-color 200ms var(--ease-cinema),
-    border-color 200ms var(--ease-cinema), opacity 180ms ease-out;
+  background: rgba(9, 9, 11, 0.05);
+  transition:
+    width 210ms var(--ease-cinema),
+    height 210ms var(--ease-cinema),
+    margin 210ms var(--ease-cinema),
+    background-color 200ms var(--ease-cinema),
+    opacity 160ms ease-out;
 }
+
+.cv-corner {
+  position: absolute;
+  width: var(--clen);
+  height: var(--clen);
+  border-color: var(--ccolor);
+  border-style: solid;
+  border-width: 0;
+  transition:
+    width 190ms var(--ease-cinema),
+    height 190ms var(--ease-cinema),
+    border-color 170ms ease-out;
+}
+
+.cv-tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.cv-tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.cv-bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.cv-br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .cursor-reticle-label {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.5rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--text-primary);
+  background: var(--accent);
+  padding: 0.16rem 0.34rem;
   opacity: 0;
-  transition: opacity 140ms ease-out;
+  transform: scale(0.88);
+  white-space: nowrap;
+  transition: opacity 150ms ease-out, transform 180ms var(--ease-cinema);
 }
 
 .cursor-reticle.is-visible,
@@ -2796,34 +2859,75 @@ body.seq-menu-open .site-header-seq::before {
   opacity: 1;
 }
 
-.cursor-reticle.is-hover {
-  width: 42px;
-  height: 42px;
-  margin-left: -21px;
-  margin-top: -21px;
-  border-color: var(--accent-hover);
-  background: rgba(220, 30, 30, 0.14);
+.cursor-reticle.is-hidden-field,
+.cursor-dot.is-hidden-field {
+  opacity: 0 !important;
 }
 
+/* Hover: Autofocus Lock (Tight Red Brackets) */
+.cursor-reticle.is-hover {
+  --cw: 20px;
+  --ch: 20px;
+  --clen: 6px;
+  --ccolor: var(--accent);
+  background: rgba(220, 30, 30, 0.1);
+}
+
+/* Hover Media: 16:9 Cinema Frame Crop + PLAY/VIEW Badge */
 .cursor-reticle.is-media {
-  width: 62px;
-  height: 28px;
-  margin-left: -31px;
-  margin-top: -14px;
-  background: var(--accent);
-  border-color: #f5f5f5;
+  --cw: 68px;
+  --ch: 38px;
+  --clen: 8px;
+  --ccolor: var(--accent);
+  background: rgba(9, 9, 11, 0.52);
 }
 
 .cursor-reticle.is-media .cursor-reticle-label {
   opacity: 1;
+  transform: scale(1);
 }
 
+.cursor-dot.is-media {
+  opacity: 0 !important;
+}
+
+/* Hover NLE Timeline: Vertical Edit Razor / Scrub Frame */
+.cursor-reticle.is-timeline {
+  --cw: 14px;
+  --ch: 34px;
+  --clen: 4px;
+  --ccolor: var(--accent);
+  background: rgba(220, 30, 30, 0.08);
+}
+
+/* Shutter Click Snap */
 .cursor-reticle.is-down {
-  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.84) !important;
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.76) !important;
+  --ccolor: #ffffff;
 }
 
-.cursor-dot.is-down {
-  background: #f5f5f5;
+.cursor-dot.is-down::before,
+.cursor-dot.is-down::after {
+  background: var(--accent);
+}
+
+.cursor-reticle.is-shutter::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  animation: cursorShutterFlash 260ms ease-out forwards;
+}
+
+@keyframes cursorShutterFlash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {

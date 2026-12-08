@@ -945,7 +945,7 @@
   initGSAP();
 
   /* ------------------------------------------------------------------------
-     Custom Cinema Viewfinder Cursor (Desktop Fine Pointer)
+     Custom Cinema Viewfinder & Telemetry HUD Cursor (Desktop Fine Pointer)
      ------------------------------------------------------------------------ */
   function initCustomCursor() {
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -955,11 +955,18 @@
     const dot = document.createElement("div");
     dot.className = "cursor-dot";
     dot.setAttribute("aria-hidden", "true");
+    dot.innerHTML = `<span class="cursor-dot-core"></span>`;
 
     const reticle = document.createElement("div");
     reticle.className = "cursor-reticle";
     reticle.setAttribute("aria-hidden", "true");
-    reticle.innerHTML = `<span class="cursor-reticle-label">VIEW</span>`;
+    reticle.innerHTML = `
+      <span class="cv-corner cv-tl"></span>
+      <span class="cv-corner cv-tr"></span>
+      <span class="cv-corner cv-bl"></span>
+      <span class="cv-corner cv-br"></span>
+      <span class="cursor-reticle-label">VIEW</span>
+    `;
     const labelEl = reticle.querySelector(".cursor-reticle-label");
 
     document.body.appendChild(reticle);
@@ -973,8 +980,8 @@
     let visible = false;
 
     const animateCursor = () => {
-      currentX += (targetX - currentX) * 0.2;
-      currentY += (targetY - currentY) * 0.2;
+      currentX += (targetX - currentX) * 0.19;
+      currentY += (targetY - currentY) * 0.19;
       reticle.style.setProperty("--cx", `${currentX}px`);
       reticle.style.setProperty("--cy", `${currentY}px`);
       reticle.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
@@ -997,26 +1004,48 @@
           reticle.classList.add("is-visible");
         }
 
-        const mediaTarget = event.target.closest(".work-card, .drone-video-card, #open-showreel-btn");
+        const fieldTarget = event.target.closest("input, textarea, select");
+        if (fieldTarget) {
+          dot.classList.add("is-hidden-field");
+          reticle.classList.add("is-hidden-field");
+          reticle.classList.remove("is-media", "is-hover", "is-timeline");
+          dot.classList.remove("is-media");
+          return;
+        }
+        dot.classList.remove("is-hidden-field");
+        reticle.classList.remove("is-hidden-field");
+
+        const mediaTarget = event.target.closest(
+          ".work-card, .drone-video-card, #open-showreel-btn, #seq-open-showreel"
+        );
+        const timelineTarget = event.target.closest(".nle-timeline-band");
         const interactiveTarget = event.target.closest(
-          "a, button, .filter-btn, .select-chip, .seq-tile, .seq-icon-cell, input, select, textarea"
+          "a, button, .filter-btn, .select-chip, .seq-tile, .seq-icon-cell"
         );
 
         if (mediaTarget) {
           reticle.classList.add("is-media");
-          reticle.classList.remove("is-hover");
+          dot.classList.add("is-media");
+          reticle.classList.remove("is-hover", "is-timeline");
           if (labelEl) {
             const isPlay =
               mediaTarget.id === "open-showreel-btn" ||
+              mediaTarget.id === "seq-open-showreel" ||
               mediaTarget.classList.contains("drone-video-card") ||
               Boolean(mediaTarget.querySelector(".work-play-circle"));
-            labelEl.textContent = isPlay ? "PLAY" : "VIEW";
+            labelEl.textContent = isPlay ? "▶ PLAY" : "◎ VIEW";
           }
         } else if (interactiveTarget) {
-          reticle.classList.remove("is-media");
+          dot.classList.remove("is-media");
+          reticle.classList.remove("is-media", "is-timeline");
           reticle.classList.add("is-hover");
-        } else {
+        } else if (timelineTarget) {
+          dot.classList.remove("is-media");
           reticle.classList.remove("is-media", "is-hover");
+          reticle.classList.add("is-timeline");
+        } else {
+          dot.classList.remove("is-media");
+          reticle.classList.remove("is-media", "is-hover", "is-timeline");
         }
       },
       { passive: true }
@@ -1025,6 +1054,9 @@
     document.addEventListener("mousedown", () => {
       dot.classList.add("is-down");
       reticle.classList.add("is-down");
+      reticle.classList.remove("is-shutter");
+      void reticle.offsetWidth;
+      reticle.classList.add("is-shutter");
     });
 
     document.addEventListener("mouseup", () => {
