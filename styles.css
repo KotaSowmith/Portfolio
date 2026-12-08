@@ -977,49 +977,55 @@ body.seq-menu-open .site-header-seq::before {
   pointer-events: auto;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
+  .site-header-seq {
+    padding-inline: 0.65rem;
+  }
+
   .seq-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 
   .seq-tile {
-    min-height: 64px;
-    padding: 0.75rem 0.9rem;
-    border-right: 1px solid var(--border-color);
-  }
-
-  .seq-tile-work {
-    grid-column: 1 / -1;
-    grid-row: 1;
+    min-height: 54px;
+    padding: 0.85rem 1rem;
+    align-items: center;
     border-right: none;
   }
 
   .seq-tile-home {
     grid-column: 1;
+    grid-row: 1;
+    border-right: none;
+  }
+
+  .seq-tile-work {
+    grid-column: 1;
     grid-row: 2;
-    border-right: 1px solid var(--border-color);
+    border-right: none;
   }
 
   .seq-tile-about {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 3;
     border-right: none;
   }
 
   .seq-tile-services {
     grid-column: 1;
-    grid-row: 3;
-    border-right: 1px solid var(--border-color);
+    grid-row: 4;
+    border-right: none;
   }
 
   .seq-tile-contact {
-    grid-column: 2;
-    grid-row: 3;
+    grid-column: 1;
+    grid-row: 5;
     border-right: none;
   }
 
   .seq-wide-tile {
-    padding: 0.85rem 0.9rem;
+    min-height: 54px;
+    padding: 0.85rem 1rem;
   }
 
   .seq-contact-block {
@@ -2718,6 +2724,113 @@ body.seq-menu-open .site-header-seq::before {
   font-size: 0.68rem;
   font-weight: 500;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Custom Cinema Viewfinder Cursor (Fine Pointer Desktop Only)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor [role="tab"] {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+}
+
+.cursor-dot,
+.cursor-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 250;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(220, 30, 30, 0.75);
+}
+
+.cursor-reticle {
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  border: 1px solid rgba(220, 30, 30, 0.85);
+  background: rgba(220, 30, 30, 0.04);
+  display: grid;
+  place-items: center;
+  transition: width 200ms var(--ease-cinema), height 200ms var(--ease-cinema),
+    margin 200ms var(--ease-cinema), background-color 200ms var(--ease-cinema),
+    border-color 200ms var(--ease-cinema), opacity 180ms ease-out;
+}
+
+.cursor-reticle-label {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+.cursor-reticle.is-visible,
+.cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cursor-reticle.is-hover {
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  border-color: var(--accent-hover);
+  background: rgba(220, 30, 30, 0.14);
+}
+
+.cursor-reticle.is-media {
+  width: 62px;
+  height: 28px;
+  margin-left: -31px;
+  margin-top: -14px;
+  background: var(--accent);
+  border-color: #f5f5f5;
+}
+
+.cursor-reticle.is-media .cursor-reticle-label {
+  opacity: 1;
+}
+
+.cursor-reticle.is-down {
+  transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.84) !important;
+}
+
+.cursor-dot.is-down {
+  background: #f5f5f5;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-reticle {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================

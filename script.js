@@ -943,4 +943,101 @@
   }
 
   initGSAP();
+
+  /* ------------------------------------------------------------------------
+     Custom Cinema Viewfinder Cursor (Desktop Fine Pointer)
+     ------------------------------------------------------------------------ */
+  function initCustomCursor() {
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!canHover || reduced) return;
+
+    const dot = document.createElement("div");
+    dot.className = "cursor-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const reticle = document.createElement("div");
+    reticle.className = "cursor-reticle";
+    reticle.setAttribute("aria-hidden", "true");
+    reticle.innerHTML = `<span class="cursor-reticle-label">VIEW</span>`;
+    const labelEl = reticle.querySelector(".cursor-reticle-label");
+
+    document.body.appendChild(reticle);
+    document.body.appendChild(dot);
+    document.body.classList.add("has-custom-cursor");
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let visible = false;
+
+    const animateCursor = () => {
+      currentX += (targetX - currentX) * 0.2;
+      currentY += (targetY - currentY) * 0.2;
+      reticle.style.setProperty("--cx", `${currentX}px`);
+      reticle.style.setProperty("--cy", `${currentY}px`);
+      reticle.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      requestAnimationFrame(animateCursor);
+    };
+    requestAnimationFrame(animateCursor);
+
+    document.addEventListener(
+      "mousemove",
+      (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+
+        if (!visible) {
+          visible = true;
+          currentX = targetX;
+          currentY = targetY;
+          dot.classList.add("is-visible");
+          reticle.classList.add("is-visible");
+        }
+
+        const mediaTarget = event.target.closest(".work-card, .drone-video-card, #open-showreel-btn");
+        const interactiveTarget = event.target.closest(
+          "a, button, .filter-btn, .select-chip, .seq-tile, .seq-icon-cell, input, select, textarea"
+        );
+
+        if (mediaTarget) {
+          reticle.classList.add("is-media");
+          reticle.classList.remove("is-hover");
+          if (labelEl) {
+            const isPlay =
+              mediaTarget.id === "open-showreel-btn" ||
+              mediaTarget.classList.contains("drone-video-card") ||
+              Boolean(mediaTarget.querySelector(".work-play-circle"));
+            labelEl.textContent = isPlay ? "PLAY" : "VIEW";
+          }
+        } else if (interactiveTarget) {
+          reticle.classList.remove("is-media");
+          reticle.classList.add("is-hover");
+        } else {
+          reticle.classList.remove("is-media", "is-hover");
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mousedown", () => {
+      dot.classList.add("is-down");
+      reticle.classList.add("is-down");
+    });
+
+    document.addEventListener("mouseup", () => {
+      dot.classList.remove("is-down");
+      reticle.classList.remove("is-down");
+    });
+
+    document.addEventListener("mouseleave", () => {
+      visible = false;
+      dot.classList.remove("is-visible");
+      reticle.classList.remove("is-visible");
+    });
+  }
+
+  initCustomCursor();
 })();
