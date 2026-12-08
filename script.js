@@ -945,129 +945,69 @@
   initGSAP();
 
   /* ------------------------------------------------------------------------
-     Custom Cinema Viewfinder & Telemetry HUD Cursor (Desktop Fine Pointer)
+     Custom Glowing Red Original Arrow Cursor (Desktop Fine Pointer)
      ------------------------------------------------------------------------ */
   function initCustomCursor() {
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!canHover || reduced) return;
 
-    const dot = document.createElement("div");
-    dot.className = "cursor-dot";
-    dot.setAttribute("aria-hidden", "true");
-    dot.innerHTML = `<span class="cursor-dot-core"></span>`;
-
-    const reticle = document.createElement("div");
-    reticle.className = "cursor-reticle";
-    reticle.setAttribute("aria-hidden", "true");
-    reticle.innerHTML = `
-      <span class="cv-corner cv-tl"></span>
-      <span class="cv-corner cv-tr"></span>
-      <span class="cv-corner cv-bl"></span>
-      <span class="cv-corner cv-br"></span>
-      <span class="cursor-reticle-label">VIEW</span>
+    const pointer = document.createElement("div");
+    pointer.className = "cursor-pointer";
+    pointer.setAttribute("aria-hidden", "true");
+    pointer.innerHTML = `
+      <svg class="cursor-pointer-svg" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="cursor-arrow-path" d="M1.5 1.5 L1.5 17.5 L5.6 13.6 L8.6 19.8 L10.9 18.7 L7.9 12.6 L13.6 12.6 Z" />
+      </svg>
     `;
-    const labelEl = reticle.querySelector(".cursor-reticle-label");
 
-    document.body.appendChild(reticle);
-    document.body.appendChild(dot);
+    document.body.appendChild(pointer);
     document.body.classList.add("has-custom-cursor");
 
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
     let visible = false;
-
-    const animateCursor = () => {
-      currentX += (targetX - currentX) * 0.19;
-      currentY += (targetY - currentY) * 0.19;
-      reticle.style.setProperty("--cx", `${currentX}px`);
-      reticle.style.setProperty("--cy", `${currentY}px`);
-      reticle.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-      requestAnimationFrame(animateCursor);
-    };
-    requestAnimationFrame(animateCursor);
 
     document.addEventListener(
       "mousemove",
       (event) => {
-        targetX = event.clientX;
-        targetY = event.clientY;
-        dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+        pointer.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
 
         if (!visible) {
           visible = true;
-          currentX = targetX;
-          currentY = targetY;
-          dot.classList.add("is-visible");
-          reticle.classList.add("is-visible");
+          pointer.classList.add("is-visible");
         }
 
         const fieldTarget = event.target.closest("input, textarea, select");
         if (fieldTarget) {
-          dot.classList.add("is-hidden-field");
-          reticle.classList.add("is-hidden-field");
-          reticle.classList.remove("is-media", "is-hover", "is-timeline");
-          dot.classList.remove("is-media");
+          pointer.classList.add("is-hidden-field");
+          pointer.classList.remove("is-hover");
           return;
         }
-        dot.classList.remove("is-hidden-field");
-        reticle.classList.remove("is-hidden-field");
+        pointer.classList.remove("is-hidden-field");
 
-        const mediaTarget = event.target.closest(
-          ".work-card, .drone-video-card, #open-showreel-btn, #seq-open-showreel"
-        );
-        const timelineTarget = event.target.closest(".nle-timeline-band");
         const interactiveTarget = event.target.closest(
-          "a, button, .filter-btn, .select-chip, .seq-tile, .seq-icon-cell"
+          "a, button, .work-card, .drone-video-card, .filter-btn, .select-chip, .seq-tile, .seq-icon-cell"
         );
-
-        if (mediaTarget) {
-          reticle.classList.add("is-media");
-          dot.classList.add("is-media");
-          reticle.classList.remove("is-hover", "is-timeline");
-          if (labelEl) {
-            const isPlay =
-              mediaTarget.id === "open-showreel-btn" ||
-              mediaTarget.id === "seq-open-showreel" ||
-              mediaTarget.classList.contains("drone-video-card") ||
-              Boolean(mediaTarget.querySelector(".work-play-circle"));
-            labelEl.textContent = isPlay ? "▶ PLAY" : "◎ VIEW";
-          }
-        } else if (interactiveTarget) {
-          dot.classList.remove("is-media");
-          reticle.classList.remove("is-media", "is-timeline");
-          reticle.classList.add("is-hover");
-        } else if (timelineTarget) {
-          dot.classList.remove("is-media");
-          reticle.classList.remove("is-media", "is-hover");
-          reticle.classList.add("is-timeline");
-        } else {
-          dot.classList.remove("is-media");
-          reticle.classList.remove("is-media", "is-hover", "is-timeline");
-        }
+        pointer.classList.toggle("is-hover", Boolean(interactiveTarget));
       },
       { passive: true }
     );
 
     document.addEventListener("mousedown", () => {
-      dot.classList.add("is-down");
-      reticle.classList.add("is-down");
-      reticle.classList.remove("is-shutter");
-      void reticle.offsetWidth;
-      reticle.classList.add("is-shutter");
+      pointer.classList.add("is-down");
     });
 
     document.addEventListener("mouseup", () => {
-      dot.classList.remove("is-down");
-      reticle.classList.remove("is-down");
+      pointer.classList.remove("is-down");
     });
 
     document.addEventListener("mouseleave", () => {
       visible = false;
-      dot.classList.remove("is-visible");
-      reticle.classList.remove("is-visible");
+      pointer.classList.remove("is-visible", "is-down");
+    });
+
+    window.addEventListener("blur", () => {
+      visible = false;
+      pointer.classList.remove("is-visible", "is-down");
     });
   }
 
