@@ -388,6 +388,7 @@
   function setSeqMenu(open) {
     if (!seqShell || !seqToggle || !seqPanel) return;
     seqShell.classList.toggle("is-open", open);
+    document.body.classList.toggle("seq-menu-open", open);
     seqToggle.setAttribute("aria-expanded", String(open));
     seqPanel.hidden = !open;
     if (seqLabel) seqLabel.textContent = open ? "Close" : "Menu";
