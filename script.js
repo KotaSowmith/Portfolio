@@ -328,15 +328,25 @@
     setInterval(updateSeqClock, 1000);
   }
 
-  if (nleBands.length > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (nleBands.length > 0) {
+    const mobileQuery = window.matchMedia("(max-width: 820px), (pointer: coarse)");
     let cursorRatioY = 0.08;
 
     const updateNlePlayhead = () => {
+      const isMobile = mobileQuery.matches;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const combinedRatio = Math.min(0.97, Math.max(0.03, scrollRatio * 0.65 + cursorRatioY * 0.35));
+      const scrollRatio = Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / maxScroll));
+
+      // Mobile: scroll down -> twig moves left; scroll up -> twig moves right
+      // Desktop: scroll + vertical cursor scrub left/right
+      const rawRatio = isMobile
+        ? 0.94 - scrollRatio * 0.88
+        : scrollRatio * 0.65 + cursorRatioY * 0.35;
+      const combinedRatio = Math.min(0.96, Math.max(0.04, rawRatio));
       const pct = (combinedRatio * 100).toFixed(2);
-      const activeIdx = combinedRatio < 0.25 ? 0 : combinedRatio > 0.75 ? 2 : 1;
+      const activeIdx = isMobile
+        ? combinedRatio < 0.333 ? 0 : combinedRatio > 0.666 ? 2 : 1
+        : combinedRatio < 0.25 ? 0 : combinedRatio > 0.75 ? 2 : 1;
 
       nleBands.forEach((band) => {
         const playhead = band.querySelector(".nle-playhead");
@@ -349,6 +359,8 @@
     };
 
     window.addEventListener("scroll", updateNlePlayhead, { passive: true });
+    window.addEventListener("touchmove", updateNlePlayhead, { passive: true });
+    window.addEventListener("resize", updateNlePlayhead, { passive: true });
     window.addEventListener(
       "mousemove",
       (event) => {
@@ -430,7 +442,7 @@
       if (document.hidden) return;
       showSecondary = !showSecondary;
       heroSecondaryImg.classList.toggle("is-active", showSecondary);
-    }, 3500);
+    }, 3000);
   }
 
   /* ------------------------------------------------------------------------
