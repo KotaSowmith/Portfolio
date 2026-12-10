@@ -337,10 +337,10 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const scrollRatio = Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset || 0) / maxScroll));
 
-      // Mobile: scroll down -> twig moves left; scroll up -> twig moves right
+      // Mobile: scroll down -> twig moves right; scroll up -> twig moves left
       // Desktop: scroll + vertical cursor scrub left/right
       const rawRatio = isMobile
-        ? 0.94 - scrollRatio * 0.88
+        ? 0.06 + scrollRatio * 0.88
         : scrollRatio * 0.65 + cursorRatioY * 0.35;
       const combinedRatio = Math.min(0.96, Math.max(0.04, rawRatio));
       const pct = (combinedRatio * 100).toFixed(2);
