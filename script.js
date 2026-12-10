@@ -421,6 +421,19 @@
   });
 
   /* ------------------------------------------------------------------------
+     Hero Background Smooth Crossfade Loop (Desktop & Mobile)
+     ------------------------------------------------------------------------ */
+  const heroSecondaryImg = document.querySelector(".hero-hud-image-secondary");
+  if (heroSecondaryImg) {
+    let showSecondary = false;
+    setInterval(() => {
+      if (document.hidden) return;
+      showSecondary = !showSecondary;
+      heroSecondaryImg.classList.toggle("is-active", showSecondary);
+    }, 3500);
+  }
+
+  /* ------------------------------------------------------------------------
      Live HUD Frame Counter & 24fps Timecode
      ------------------------------------------------------------------------ */
   const hudFrameEl = document.getElementById("hud-frame");
