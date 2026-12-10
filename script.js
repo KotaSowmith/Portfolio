@@ -421,11 +421,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     Live HUD Frame Counter, 24fps Timecode & Mouse Target Parallax
+     Live HUD Frame Counter & 24fps Timecode
      ------------------------------------------------------------------------ */
   const hudFrameEl = document.getElementById("hud-frame");
   const hudTimeEl = document.getElementById("hud-time");
-  const hudTargetEl = document.getElementById("hud-target");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pad2(num) {
@@ -455,15 +454,6 @@
         hudTimeEl.textContent = `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}:${pad2(subFrame)}`;
       }
     }, 125);
-  }
-
-  if (hudTargetEl && !prefersReducedMotion) {
-    document.getElementById("home")?.addEventListener("mousemove", (event) => {
-      const rect = event.currentTarget.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      hudTargetEl.style.transform = `translate(${nx * 14}px, ${ny * 10}px)`;
-    });
   }
 
   /* ------------------------------------------------------------------------
