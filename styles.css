@@ -1331,6 +1331,10 @@ body.seq-menu-open .site-header-seq::before {
   color: var(--text-primary);
 }
 
+.hud-title-accent {
+  color: var(--accent);
+}
+
 .hud-subtitle {
   margin: 0;
   font-family: var(--font-body);
