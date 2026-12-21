@@ -113,10 +113,10 @@
       id: "fpv-indoor-outdoor-flythrough",
       frame: "05",
       title: "Atrium & Stage Flythrough",
-      subtitle: "Drone & FPV · DJI Avata 2",
+      subtitle: "Drone & FPV · Aerial Flythrough",
       category: "drone-fpv",
       categoryLabel: "Drone & FPV",
-      type: "DJI Avata 2 · FPV Pilot",
+      type: "FPV Drone Pilot",
       year: "2025–2026",
       aspect: "square",
       anamorphic: true,
@@ -125,12 +125,12 @@
       alt: "Dynamic banked FPV drone view flying through an architectural atrium toward concert lights",
       summary:
         "Continuous single-take indoor and outdoor FPV drone flythroughs connecting architectural interiors, live stages, and exterior landscapes.",
-      gear: "DJI AVATA 2 · GOGGLES 3 · FPV RC 3",
+      gear: "CINEWHOOP FPV · 4K STABILIZED · SINGLE-TAKE",
       specs: {
         Role: "FPV Drone Pilot",
-        Aircraft: "DJI Avata 2",
-        Control: "DJI FPV Remote Controller 3 / RC Motion 3",
-        Monitoring: "DJI Goggles 3",
+        Platform: "Stabilized Cinewhoop FPV",
+        Control: "Precision Acro & Gimbal Pathing",
+        Monitoring: "Low-Latency HD Live Feed",
         Applications: "Indoor/Outdoor Flythroughs & Events",
       },
     },
@@ -168,7 +168,7 @@
       title: "Indoor & Outdoor FPV Flythroughs",
       category: "drone-fpv",
       categoryLabel: "FPV Drone Cinematography",
-      type: "DJI Avata 2 · Single-Take Motion",
+      type: "Cinewhoop FPV · Single-Take Motion",
       year: "2025–2026",
       aspect: "landscape",
       anamorphic: true,
@@ -178,9 +178,9 @@
       summary:
         "Fluid proximity flythroughs navigating indoor architecture, event halls, and open-air environments in continuous single takes.",
       specs: {
-        Aircraft: "DJI Avata 2",
-        Goggles: "DJI Goggles 3",
-        Controller: "DJI FPV Remote Controller 3 / RC Motion 3",
+        Platform: "Stabilized Cinewhoop FPV",
+        Monitoring: "Low-Latency HD Live Feed",
+        Control: "Precision Acro & Smooth Tracking",
         Services: "Cinematic Flythroughs & Indoor/Outdoor FPV",
         Resolution: "4K Stabilized Cinema Capture",
       },
@@ -201,7 +201,7 @@
       summary:
         "Dynamic vehicle tracking lines, golden-hour coastal sweeps, and wide landscape reveals tailored for commercial and travel films.",
       specs: {
-        Role: "Drone & FPV Pilot",
+        Role: "FPV Drone Pilot",
         Focus: "Automotive Tracking & Landscape",
         Control: "Smooth Gimbal & Manual FPV Paths",
         Grading: "DaVinci Resolve Film Contrast",
@@ -247,10 +247,10 @@
     image: "assets/Hero.jpeg",
     alt: "Sowmith Kota ground-to-sky showreel still",
     summary:
-      "I Don't Just Capture Moments. I Create Stories. A curated showcase combining ground-level gimbal cinematography, concert energy, wedding emotion, and DJI Avata 2 FPV flythroughs.",
+      "I Don't Just Capture Moments. I Create Stories. A curated showcase combining ground-level gimbal cinematography, concert energy, wedding emotion, and dynamic FPV flythroughs.",
     specs: {
       Creator: "Sowmith Kota",
-      Roles: "Cinematographer | Editor | Photographer | Drone & FPV Pilot",
+      Roles: "Cinematographer | Editor | Photographer | FPV Drone Pilot",
       Experience: "3+ Years Freelance (Since 2023)",
       Internship: "Lovely Professional University (LPU)",
       Contact: "+91 7802914165 · Sowmithkota67@gmail.com",
