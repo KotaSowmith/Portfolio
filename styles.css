@@ -1703,6 +1703,146 @@ body.seq-menu-open .site-header-seq::before {
   color: var(--text-secondary);
 }
 
+/* Editorial Home About Section (Matched to Hero Style) */
+.home-about-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.home-about-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-about-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 24%;
+  filter: brightness(0.72) contrast(1.06) saturate(0.92);
+}
+
+.home-about-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.74) 0%, rgba(8, 8, 8, 0.34) 22%, rgba(8, 8, 8, 0.42) 78%, rgba(8, 8, 8, 0.86) 100%),
+    radial-gradient(circle at 20% 44%, rgba(220, 30, 30, 0.08) 0%, transparent 56%);
+}
+
+.home-about-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.home-about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  color: rgba(245, 245, 245, 0.78);
+}
+
+.home-about-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.8vw, 4.1rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.home-about-accent {
+  color: var(--accent);
+}
+
+.home-about-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.home-about-portrait {
+  padding: 0.7rem;
+}
+
+.home-about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home-about-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.3vw, 1.14rem);
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.home-about-copy {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.home-about-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.home-about-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.62rem 0.85rem;
+  background: rgba(16, 16, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.64rem;
+  color: rgba(245, 245, 245, 0.88);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.home-about-tags span:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(24, 24, 28, 0.88);
+}
+
+.home-about-tags em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.home-about-stats {
+  margin-top: 0.35rem;
+}
+
+.home-about-actions {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.home-about-actions .hero-view-works-btn {
+  width: min(100%, 260px);
+}
+
 /* ==========================================================================
    3. Portfolio Section (Minimal 3-Column Editorial Masonry)
    ========================================================================== */
@@ -3074,6 +3214,7 @@ body.seq-menu-open .site-header-seq::before {
 
 @media (max-width: 960px) {
   .about-grid,
+  .home-about-grid,
   .contact-grid,
   .experience-timeline,
   .gear-columns,
@@ -3292,6 +3433,44 @@ body.seq-menu-open .site-header-seq::before {
 
   .portfolio-grid {
     column-count: 1;
+  }
+
+  /* Home About Mobile */
+  .home-about-bg-image {
+    object-position: 56% 18%;
+    filter: brightness(0.68) contrast(1.06) saturate(0.92);
+  }
+
+  .home-about-header {
+    margin-bottom: 1.35rem;
+    gap: 0.65rem;
+  }
+
+  .home-about-title {
+    font-size: clamp(1.85rem, 9.2vw, 2.6rem);
+    line-height: 0.96;
+  }
+
+  .home-about-lead {
+    font-size: 0.86rem;
+  }
+
+  .home-about-copy {
+    font-size: 0.9rem;
+  }
+
+  .home-about-tags {
+    grid-template-columns: 1fr;
+  }
+
+  .home-about-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-about-actions .hero-view-works-btn,
+  .home-about-actions .btn {
+    width: 100%;
   }
 
   .work-card {
