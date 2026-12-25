@@ -32,6 +32,18 @@
     <div class="seq-shell" id="seq-menu-shell">
       <div class="seq-topbar">
         <a href="index.html" class="seq-brand" aria-label="Sowmith Kota Home">
+          <svg class="seq-brand-icon" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.2" y="1.2" width="11.6" height="15.6" stroke="currentColor" stroke-width="1.25" />
+            <line x1="4.2" y1="1.2" x2="4.2" y2="16.8" stroke="currentColor" stroke-width="1.15" />
+            <line x1="9.8" y1="1.2" x2="9.8" y2="16.8" stroke="currentColor" stroke-width="1.15" />
+            <line x1="4.2" y1="9" x2="9.8" y2="9" stroke="currentColor" stroke-width="1.15" />
+            <line x1="1.2" y1="5" x2="4.2" y2="5" stroke="currentColor" stroke-width="1.05" />
+            <line x1="1.2" y1="9" x2="4.2" y2="9" stroke="currentColor" stroke-width="1.05" />
+            <line x1="1.2" y1="13" x2="4.2" y2="13" stroke="currentColor" stroke-width="1.05" />
+            <line x1="9.8" y1="5" x2="12.8" y2="5" stroke="currentColor" stroke-width="1.05" />
+            <line x1="9.8" y1="9" x2="12.8" y2="9" stroke="currentColor" stroke-width="1.05" />
+            <line x1="9.8" y1="13" x2="12.8" y2="13" stroke="currentColor" stroke-width="1.05" />
+          </svg>
           <span class="seq-brand-name">SOWMITH KOTA</span>
         </a>
 
@@ -126,89 +138,64 @@
     <!-- Cinema Viewfinder HUD Hero Section -->
     <section class="hero hero-hud" id="home">
       <div class="hero-media">
-        <img
-          src="assets/Hero.jpeg"
-          alt="Sowmith Kota operating a cinema camera on a handheld gimbal rig under stage lights"
-          class="hero-image hero-hud-image hero-hud-image-primary"
-        />
-        <img
-          src="assets/Hero%202.PNG"
-          alt="Sowmith Kota cinematic behind-the-scenes production frame"
-          class="hero-image hero-hud-image hero-hud-image-secondary"
-        />
+        <video
+          class="hero-image hero-hud-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/Hero.jpeg"
+          aria-hidden="true"
+        >
+          <source src="assets/Hero%20Video.MOV" type="video/mp4" />
+          <source src="assets/Hero%20Video.MOV" type="video/quicktime" />
+        </video>
         <div class="hero-hud-grade" aria-hidden="true"></div>
         <div class="hero-hud-scrim" aria-hidden="true"></div>
       </div>
 
-      <!-- Optical Tracking & Viewfinder HUD Overlay -->
-      <div class="hud-overlay" aria-hidden="true">
-        <span class="vf vf-tl"></span>
-        <span class="vf vf-tr"></span>
-        <span class="vf vf-bl"></span>
-        <span class="vf vf-br"></span>
-
-        <span class="hud-axis hud-axis-h"></span>
-        <span class="hud-axis hud-axis-v"></span>
-
-        <span class="hud-cross hud-cross-top">+</span>
-        <span class="hud-cross hud-cross-bottom">+</span>
-        <span class="hud-cross hud-cross-right">+</span>
-
-        <!-- Top-Left Camera Mode Telemetry -->
-        <div class="hud-readout hud-mode mono">
-          <span>MODE: PERSON</span>
-          <span>TRACK: SINGLE</span>
-        </div>
-
-        <!-- Subject Target & Luminance Markers -->
-        <div class="hud-target hud-target-gimbal mono" id="hud-target">
-          <span class="hud-target-ring"></span>
-          <span class="hud-target-text">TGT_01<br />CONF: 0.94</span>
-        </div>
-
-        <div class="hud-lum-box mono">
-          <span class="hud-lum-frame"></span>
-          <span class="hud-lum-label">SRC_LUM<br />INT: 0.87</span>
-        </div>
-
-        <div class="hud-readout hud-coords mono">
-          <span>X: 1284.21</span>
-          <span>Y: 782.44</span>
-          <span>Z: 2.14</span>
-        </div>
-
-        <!-- Bottom-Left Frame / Timecode Telemetry -->
-        <div class="hud-readout hud-bottom-left mono">
-          <span>FRAME: <em id="hud-frame">047892</em></span>
-          <span>TIME: <em id="hud-time">00:02:13:17</em></span>
-          <span>FPS: 24.00</span>
-        </div>
-
-        <!-- Bottom-Right Range / Lock Telemetry -->
-        <div class="hud-readout hud-bottom-right mono">
-          <span>ELV: -0.7</span>
-          <span>RNG: 3.2m</span>
-          <span>TRK: LOCK</span>
-        </div>
-      </div>
-
       <div class="container hero-hud-inner">
-        <h1 class="hud-title gs-hero">
-          BEYOND THE <span class="hud-title-accent">FRAME</span><br />
-          ABOVE THE ORDINARY
-        </h1>
+        <div class="hero-top-stack">
+          <div class="hud-links-row gs-hero">
+            <button type="button" class="hud-action-link" id="open-showreel-btn">
+              <span class="hud-reel-play" aria-hidden="true">
+                <i data-lucide="play"></i>
+              </span>
+              <span class="hud-reel-label">PLAY SHOWREEL 2026</span>
+            </button>
+          </div>
 
-        <p class="hud-subtitle gs-hero">
-          Crafting immersive visual experiences from the ground to the sky.
-        </p>
-
-        <div class="hud-links-row gs-hero">
-          <button type="button" class="hud-action-link" id="open-showreel-btn">
-            <span class="hud-reel-play" aria-hidden="true">
-              <i data-lucide="play"></i>
+          <h1 class="fbf-title gs-hero" aria-label="Frame By Frame">
+            <span class="fbf-row fbf-row-top">
+              <span>FRAME</span>
+              <span>BY</span>
             </span>
-            <span class="hud-reel-label">PLAY SHOWREEL 2026</span>
-          </button>
+            <span class="fbf-row fbf-row-bottom">
+              <span class="fbf-word-right">FRAME</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="hero-split-bottom">
+          <div class="hero-trust-block gs-hero">
+            <span class="hero-trust-title">Life in Motion</span>
+            <span class="hero-trust-sub">EXPLORING THROUGH THE LENS</span>
+            <span class="hero-trust-pips" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <div class="hero-editorial-cta gs-hero">
+            <p class="hud-subtitle">
+              EXPLORING THE WORLD THROUGH DIFFERENT PERSPECTIVES AND TRANSFORMING MOMENTS INTO
+              STORIES WORTH REMEMBERING.
+            </p>
+            <a href="work.html" class="hero-view-works-btn">
+              <i data-lucide="clapperboard" aria-hidden="true"></i>
+              <span>VIEW WORKS</span>
+            </a>
+          </div>
         </div>
       </div>
       <div class="hero-seq-meta-bar mono">

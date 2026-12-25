@@ -236,18 +236,20 @@
   const SHOWREEL_PROJECT = {
     id: "showreel-2026",
     frame: "MASTER REEL",
-    title: "Sowmith Kota — Ground to Sky Showreel",
+    title: "Sowmith Kota — Showreel 2026",
     category: "showreel",
     categoryLabel: "Showreel 2026",
-    type: "Cinematography · Editing · Photography · Drone & FPV",
+    type: "Cinematography · Editing · Photography · FPV Drone Pilot",
     year: "2022–2026",
-    aspect: "landscape",
-    anamorphic: true,
-    durationSeconds: 108,
+    aspect: "portrait",
+    anamorphic: false,
+    durationSeconds: 0,
+    youtubeId: "5M69nCrBqaI",
+    videoUrl: "https://youtube.com/shorts/5M69nCrBqaI",
     image: "assets/Hero.jpeg",
-    alt: "Sowmith Kota ground-to-sky showreel still",
+    alt: "Sowmith Kota 2026 showreel vertical cinema film",
     summary:
-      "I Don't Just Capture Moments. I Create Stories. A curated showcase combining ground-level gimbal cinematography, concert energy, wedding emotion, and dynamic FPV flythroughs.",
+      "I Don't Just Capture Moments. I Create Stories. Showreel 2026 showcasing ground-level gimbal cinematography, concert energy, wedding emotion, and dynamic FPV flythroughs.",
     specs: {
       Creator: "Sowmith Kota",
       Roles: "Cinematographer | Editor | Photographer | FPV Drone Pilot",
@@ -255,12 +257,6 @@
       Internship: "Lovely Professional University (LPU)",
       Contact: "+91 7802914165 · Sowmithkota67@gmail.com",
     },
-    chapters: [
-      { label: "00:00 · Concerts & Stage", percent: 0, image: "assets/Hero.jpeg" },
-      { label: "00:28 · FPV Flythroughs", percent: 26, image: "assets/fpv-flythrough.jpg" },
-      { label: "00:54 · Commercial & Auto", percent: 50, image: "assets/cinema-coastal.jpg" },
-      { label: "01:20 · Edit & Color Suite", percent: 74, image: "assets/editing-suite.jpg" },
-    ],
   };
 
   /* ------------------------------------------------------------------------
@@ -433,16 +429,13 @@
   });
 
   /* ------------------------------------------------------------------------
-     Hero Background Smooth Crossfade Loop (Desktop & Mobile)
+     Hero Background Video Autoplay Guard (Desktop & Mobile)
      ------------------------------------------------------------------------ */
-  const heroSecondaryImg = document.querySelector(".hero-hud-image-secondary");
-  if (heroSecondaryImg) {
-    let showSecondary = false;
-    setInterval(() => {
-      if (document.hidden) return;
-      showSecondary = !showSecondary;
-      heroSecondaryImg.classList.toggle("is-active", showSecondary);
-    }, 3000);
+  const heroBgVideo = document.querySelector(".hero-hud-video");
+  if (heroBgVideo) {
+    heroBgVideo.muted = true;
+    heroBgVideo.playsInline = true;
+    heroBgVideo.play().catch(() => {});
   }
 
   /* ------------------------------------------------------------------------
@@ -605,6 +598,7 @@
   const modalSpecs = document.getElementById("modal-specs");
   const modalImage = document.getElementById("modal-image");
   const stageViewport = document.getElementById("stage-viewport");
+  const stageHud = stageViewport?.querySelector(".stage-hud");
   const modalTc = document.getElementById("modal-tc");
   const modalAspectLabel = document.getElementById("modal-aspect-label");
   const reelPlayerBar = document.getElementById("reel-player-bar");
@@ -613,6 +607,21 @@
   const playerDuration = document.getElementById("player-duration");
   const modalChapters = document.getElementById("modal-chapters");
   const modalBookBtn = document.getElementById("modal-book-btn");
+
+  let modalVideo = null;
+  if (stageViewport) {
+    modalVideo = document.createElement("iframe");
+    modalVideo.id = "modal-video";
+    modalVideo.className = "stage-video";
+    modalVideo.title = "Showreel 2026 Video Player";
+    modalVideo.setAttribute(
+      "allow",
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+    );
+    modalVideo.setAttribute("allowfullscreen", "");
+    modalVideo.hidden = true;
+    stageViewport.insertBefore(modalVideo, stageViewport.firstChild);
+  }
 
   let currentModalList = PORTFOLIO_ITEMS;
   let currentModalIndex = 0;
@@ -639,7 +648,13 @@
     reelPlaying = false;
     clearInterval(reelTimer);
     reelTimer = null;
-    stageViewport?.classList.remove("is-playing");
+    stageViewport?.classList.remove("is-playing", "is-video");
+    if (modalVideo) {
+      modalVideo.hidden = true;
+      modalVideo.removeAttribute("src");
+    }
+    if (modalImage) modalImage.hidden = false;
+    if (stageHud) stageHud.hidden = false;
     if (playerPlayBtn) playerPlayBtn.innerHTML = "&#9654; PLAY";
   }
 
@@ -680,8 +695,6 @@
     modalClient.textContent = `[${item.type.toUpperCase()} // ${item.year}]`;
     modalTitle.textContent = item.title;
     modalSynopsis.textContent = item.summary;
-    modalImage.src = item.image;
-    modalImage.alt = item.alt;
 
     stageViewport.classList.toggle("is-anamorphic", Boolean(item.anamorphic));
     modalAspectLabel.textContent = item.anamorphic ? "2.39:1 SCOPE" : "STILL / 16:9 MASTER";
@@ -695,6 +708,25 @@
       </div>`
       )
       .join("");
+
+    if (item.youtubeId && modalVideo) {
+      modalImage.hidden = true;
+      if (stageHud) stageHud.hidden = true;
+      stageViewport.classList.add("is-video");
+      modalVideo.hidden = false;
+      modalVideo.src = `https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0&playsinline=1`;
+      reelPlayerBar.hidden = true;
+      modalChapters.hidden = false;
+      modalChapters.innerHTML = item.videoUrl
+        ? `<a class="modal-ch-btn is-active" href="${item.videoUrl}" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE &#8599;</a>`
+        : "";
+      return;
+    }
+
+    modalImage.hidden = false;
+    if (stageHud) stageHud.hidden = false;
+    modalImage.src = item.image;
+    modalImage.alt = item.alt;
 
     const isMotion = item.durationSeconds > 0;
     reelPlayerBar.hidden = !isMotion;
